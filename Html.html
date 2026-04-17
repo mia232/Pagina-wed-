@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleLab.com.ar</title>
+<style>
+* { box-sizing: border-box; }
+body { background-color: #EBCBDA; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif;}
+.top-bar { display: flex; justify-content: flex-end; padding: 15px 40px 0 0;}
+.usuario-top { display: flex; align-items: center; gap: 8px; color: #C41E4E; font-size: 20px; font-weight: bold;}
+.usuario-top img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover;}
+.contenedor-principal { margin-top: 10px; text-align: center;}
+.logo { display: flex; align-items: center; justify-content: center; gap: 10px;}
+.logo img { width: 90px; }
+h1 { color: #007599; }
+nav { width: 100%; }
+.menu-horizontal { display: flex; justify-content: space-between; list-style: none; padding: 0 40px; margin-top: 20px; align-items: center; width: 100%; box-sizing: border-box;}
+.menu-horizontal li { color: #C41E4E; font-size: 26px; font-weight: bold; flex: 1; text-align: center;}
+.menu-horizontal li a { color: #C41E4E; text-decoration: none; display: block; padding: 10px 0;}
+.inicio { display: flex; align-items: center; justify-content: space-around; padding: 40px; margin-bottom: 50px;}
+.inicio-texto { width: 50%; text-align: left;}
+.titulo-inicio {color: #007599;}
+.frase { color: black; font-size: 42px;}
+.descripcion {color: black; font-size: 18px;}
+.inicio-img img { width: 250px;}
+h2 { color: #007599; }
+h3 { color: #DE6D98; width: 100%; }
+p { color: #5A2A3A; }
+button { background-color: #C41E4E; color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer;}
+.carrusel { display: flex; align-items: center; justify-content: center;}
+.fila { display: flex; gap: 20px; overflow-x: auto; scroll-behavior: smooth; padding: 10px;}
+.fila::-webkit-scrollbar { display: none;}
+.item { min-width: 120px;}
+.item img { width: 120px; height: 120px; object-fit: cover; border-radius: 10px;}
+.flecha { font-size: 30px; color: #C41E4E; cursor: pointer; padding: 10px;}
+.persona img {width: 200px; margin-top: 20px;}
+.test-estilo { background: #EED6E0; border: 2px solid #CFA6B8; padding: 20px; margin: 30px 40px; text-align: left; border-radius: 8px;}
+.test-estilo h3 { color: #007599; text-align: center; margin-top: 0;}
+.pregunta { margin-bottom: 15px; }
+.pregunta p { font-weight: bold; color: #5A2A3A; margin: 8px 0; }
+.pregunta label { display: block; color: #5A2A3A; margin: 4px 0; cursor: pointer; }
+.pregunta input { margin-right: 8px; }
+.btn-resultado { background-color: #C41E4E; color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; display: block; margin: 20px auto 0 auto;}
+.blog { background: #EBCBDA; padding: 10px; margin: 50px 20px; text-align: left; border: 3px solid #CFA6B8;}
+.blog h2 { color: #007599; font-size: 32px; margin: 0 0 10px 0; font-family: Verdana, sans-serif; text-align: center;}
+.spacehey-container { display: flex; gap: 10px; align-items: flex-start; width: 100%;}
+.spacehey-izq { width: 300px; flex-shrink: 0; flex-grow: 0;}
+.spacehey-der { flex: 1; min-width: 0;}
+.spacehey-box { background: #EED6E0; border: 2px outset #FFFFFF; margin-bottom: 10px; font-size: 11px; font-family: Verdana, sans-serif;}
+.spacehey-header { background: #C41E4E; color: white; padding: 2px 5px; font-weight: bold; font-size: 12px; line-height: 16px;}
+.spacehey-content { padding: 8px; background: #EED6E0;}
+.perfil-foto { display: flex; gap: 10px; margin-bottom: 8px; align-items: flex-start;}
+.perfil-foto img { width: 120px; height: 120px; border: 1px solid #808080; object-fit: cover; flex-shrink: 0;}
+.perfil-datos { flex-grow: 1; font-size: 11px; line-height: 14px; color: #000;}
+.perfil-datos p { margin: 0 0 2px 0; color: #000;}
+.perfil-datos .online { background: #00FF00; color: black; padding: 1px 4px; font-weight: bold; display: inline-block; margin: 4px 0; border: 1px solid #008000; font-size: 11px;}
+.perfil-mood { margin: 4px 0 0 0; font-size: 11px; color: #000;}
+.perfil-links { color: #C41E4E; font-size: 11px; line-height: 16px; clear: both; padding-top: 8px;}
+.perfil-links a { color: #C41E4E; text-decoration: underline; cursor: pointer;}
+.btn-editar { background: linear-gradient(to bottom, #EED6E0, #CFA6B8); border: 1px solid #7A2C44; border-radius: 3px; padding: 3px 12px; font-size: 11px; cursor: pointer; margin-top: 8px; font-family: Tahoma; color: #5A2A3A; font-weight: bold; display: block; width: fit-content;}
+.url-spacehey { font-size: 11px; word-break: break-all; color: #000;}
+.spacehey-table { width: 100%; border-collapse: collapse; font-size: 11px;}
+.spacehey-table td { padding: 3px 5px; border: 1px solid #CFA6B8; background: #FFFFFF; vertical-align: top; color: #000; line-height: 14px;}
+.spacehey-table .label { background: #CFA6B8; font-weight: bold; width: 80px; color: #5A2A3A;}
+.friends-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; text-align: center; margin-top: 8px;}
+.friends-grid img { width: 100%; border: 1px solid #CFA6B8; aspect-ratio: 1; object-fit: cover; display: block;}
+.friends-grid p { margin: 2px 0; font-size: 10px; color: #C41E4E; word-break: break-word;}
+.escribir-post { background: #FFFFFF; border: 1px solid #CFA6B8; padding: 8px; margin-bottom: 8px;}
+.escribir-post textarea { width: 100%; height: 60px; border: 1px solid #CFA6B8; font-family: Tahoma; font-size: 11px; padding: 3px; box-sizing: border-box; resize: none;}
+.escribir-post-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 5px;}
+.escribir-post-bottom span { font-size: 11px; color: #7A2C44;}
+.btn-publicar { background: linear-gradient(to bottom, #DE6D98, #C41E4E); border: 1px solid #7A2C44; border-radius: 3px; padding: 3px 15px; font-size: 11px; cursor: pointer; font-family: Tahoma; font-weight: bold; color: white;}
+.comments-box { background: #FFFFFF; border: 1px solid #CFA6B8; padding: 5px; font-size: 11px; min-height: 60px; color: #000;}
+.publicaciones { background: #EBCBDA; padding: 10px; margin: 50px 20px; border: 3px solid #CFA6B8; text-align: left;}
+.publicaciones h2 { color: #007599; font-size: 32px; margin: 0 0 15px 0; text-align: center; font-family: Tahoma, Arial, sans-serif; font-weight: bold;}
+.post-stylelab { background: #FFFFFF; border: 1px solid #CFA6B8; margin-bottom: 15px; }
+.post-header-stylelab { background: #C41E4E; color: white; padding: 4px 8px; font-weight: bold; font-size: 13px; font-family: Tahoma, sans-serif;}
+.post-content-stylelab { padding: 10px; background: #FFFFFF;}
+.post-user-info { display: flex; gap: 10px; margin-bottom: 8px; align-items: flex-start;}
+.post-user-info img { width: 45px; height: 45px; border: 1px solid #CFA6B8; object-fit: cover;}
+.post-datos { font-size: 12px; color: #5A2A3A; line-height: 16px;}
+.post-datos b { color: #C41E4E; font-size: 13px;}
+.post-imagen { width: 100%; display: block; border: 1px solid #CFA6B8; margin: 8px 0; min-height: 200px; background: #F5F5F5;}
+.post-texto { color: #5A2A3A; font-size: 13px; line-height: 18px; margin: 10px 0; font-family: Tahoma, sans-serif;}
+.post-interacciones { color: #C41E4E; font-size: 12px; padding-top: 8px; border-top: 1px solid #EBCBDA; font-family: Tahoma, sans-serif; margin-bottom: 8px;}
+.post-interacciones span { cursor: pointer;}
+.post-interacciones b { color: #C41E4E;}
+.post-iconos { display: flex; gap: 16px; padding: 8px 0; font-size: 24px; color: #5A2A3A; border-top: 1px solid #EBCBDA;}
+.post-iconos button { background: none; border: none; font-size: 24px; cursor: pointer; color: #5A2A3A; padding: 0;}
+.icono-compartir { margin-left: auto;}
+.post-hora { color: #7A2C44; font-size: 11px; text-transform: uppercase; margin-top: 4px;}
+.mp3-container { background: #5A2A3A; border: 4px outset #7A2C44; border-radius: 15px; padding: 20px; max-width: 550px; margin: 0 auto; box-shadow: 5px 5px 15px rgba(0,0,0,0.4);}
+.mp3-pantalla { background: #000; border: 3px inset #7A2C44; border-radius: 8px; padding: 10px; margin-bottom: 20px;}
+.mp3-display { background: #1C3A1C; border: 2px inset #000; padding: 12px; font-family: "Courier New", monospace; border-radius: 3px;}
+.mp3-display .song-info { color: #00FF00; font-size: 16px; margin: 0 0 8px 0; text-shadow: 0 0 8px #00FF00; text-align: center;}
+.mp3-display .time-info { color: #00FF00; font-size: 12px; display: flex; justify-content: space-between; margin-top: 5px;}
+.mp3-progress { width: 100%; height: 8px; background: #0A2A0A; border: 1px solid #00FF00; margin: 8px 0; border-radius: 2px;}
+.mp3-progress-bar { width: 35%; height: 100%; background: #00FF00; box-shadow: 0 0 8px #00FF00;}
+.mp3-controls { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; background: #7A2C44; padding: 15px; border-radius: 10px; border: 2px inset #5A2A3A;}
+.mp3-btn { background: linear-gradient(to bottom, #EBCBDA, #CFA6B8); border: 3px outset #EED6E0; width: 50px; height: 50px; cursor: pointer; font-size: 18px; color: #5A2A3A; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: bold;}
+.mp3-btn:active { border: 3px inset #EED6E0;}
+.mp3-btn.play { background: linear-gradient(to bottom, #DE6D98, #C41E4E); color: white; width: 60px; height: 60px; font-size: 24px; border: 3px outset #EBCBDA;}
+.mp3-playlist { background: #7A2C44; border: 3px inset #5A2A3A; padding: 10px; max-height: 180px; overflow-y: auto; border-radius: 5px;}
+.mp3-track { display: flex; justify-content: space-between; padding: 6px 8px; font-size: 13px; color: #EBCBDA; cursor: pointer; border-bottom: 1px solid #5A2A3A; background: #5A2A3A; margin-bottom: 2px;}
+.mp3-track:hover { background: #C41E4E; color: white;}
+.mp3-track.active { background: #C41E4E; color: white; font-weight: bold; border: 1px solid #EBCBDA;}
+.mp3-busqueda { background: #7A2C44; border: 2px inset #5A2A3A; padding: 8px; margin-top: 15px; display: flex; gap: 8px; align-items: center; border-radius: 5px;}
+.mp3-busqueda input { flex-grow: 1; border: 2px inset #5A2A3A; background: white; font-size: 12px; padding: 4px; font-family: Tahoma;}
+.mp3-busqueda button { background: linear-gradient(to bottom, #EBCBDA, #CFA6B8); border: 2px outset #EED6E0; padding: 4px 14px; font-size: 12px; color: #5A2A3A; cursor: pointer; font-weight: bold;}
+.ayuda { background: #EBCBDA; padding: 20px; margin: 50px 20px; border: 3px solid #CFA6B8; text-align: left;}
+.ayuda h2 { color: #007599; font-size: 32px; margin: 0 0 20px 0; text-align: center; font-family: Tahoma, Arial, sans-serif; font-weight: bold;}
+.ayuda-container { display: flex; gap: 15px; align-items: flex-start; width: 100%; flex-wrap: wrap;}
+.ayuda-box { background: #EED6E0; border: 2px outset #FFFFFF; margin-bottom: 10px; font-size: 13px; font-family: Tahoma, sans-serif; flex: 1; min-width: 300px;}
+.ayuda-header { background: #C41E4E; color: white; padding: 4px 8px; font-weight: bold; font-size: 14px; line-height: 18px;}
+.ayuda-content { padding: 12px; background: #EED6E0;}
+.faq-item { margin-bottom: 15px; border-bottom: 1px solid #CFA6B8; padding-bottom: 10px;}
+.faq-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0;}
+.faq-pregunta { font-weight: bold; color: #007599; margin: 0 0 5px 0; font-size: 14px;}
+.faq-respuesta { color: #5A2A3A; margin: 0; line-height: 18px; font-size: 13px;}
+.ayuda-texto { color: #5A2A3A; margin: 0 0 12px 0; font-size: 13px;}
+.form-ayuda label { display: block; color: #5A2A3A; font-weight: bold; margin: 10px 0 4px 0; font-size: 13px;}
+.form-ayuda input { width: 100%; border: 2px inset #CFA6B8; background: white; font-size: 13px; padding: 5px; font-family: Tahoma; box-sizing: border-box;}
+.form-ayuda textarea { width: 100%; height: 80px; border: 2px inset #CFA6B8; background: white; font-size: 13px; padding: 5px; font-family: Tahoma; box-sizing: border-box; resize: none;}
+.btn-enviar-ayuda { background: linear-gradient(to bottom, #DE6D98, #C41E4E); border: 2px outset #EED6E0; color: white; padding: 8px 20px; font-size: 14px; font-weight: bold; cursor: pointer; margin-top: 12px; display: block;}
+.ayuda-links { margin-top: 20px; padding-top: 15px; border-top: 1px solid #CFA6B8;}
+.ayuda-links p { margin: 0 0 8px 0; color: #007599; font-size: 13px;}
+.ayuda-links a { color: #C41E4E; text-decoration: underline; cursor: pointer; font-size: 13px; line-height: 20px;}
+(max-width: 768px) {
+    .spacehey-container { flex-direction: column; }
+    .spacehey-izq { width: 100%; }
+    .inicio { flex-direction: column; padding: 20px;}
+    .inicio-texto { width: 100%; text-align: center;}
+    .menu-horizontal { flex-wrap: wrap; padding: 0 10px;}
+    .menu-horizontal li { font-size: 18px; flex-basis: 33%;}
+    .chat { margin: 50px 10px; }
+    .blog, .publicaciones, .musica, .ayuda { margin: 50px 10px; }
+    .top-bar { padding: 15px 10px 0 0; }
+    .test-estilo { margin: 50px 10px; }
+    .ayuda-container { flex-direction: column; }
+    .ayuda-box { min-width: 100%; }}
+</style>
+</head>
+<body>
+<header class="top-bar">
+    <div class="usuario-top">
+        <img src="usuario.jpg" alt="Foto de usuario">
+        <span>Usuario</span>
+    </div>
+</header>
+<main class="contenedor-principal">
+<div class="logo">
+    <img src="Foto.png" alt="Logo StyleLab">
+    <h1>StyleLab</h1>
+</div>
+<nav>
+    <ul class="menu-horizontal">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#armario">Armario</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#publicaciones">Publicaciones</a></li>
+        <li><a href="#chat">Musica</a></li>
+        <li><a href="#musica">Ayuda</a></li>
+    </ul>
+</nav>
+   <section class="inicio" id="inicio">
+    <div class="inicio-texto">
+        <h2 class="titulo-inicio">Inicio</h2>
+        <h1 class="frase">Descubrí tu estilo con tu creatividad crea.</h1>
+        <p class="descripcion">
+            Armá outfits únicos con tu propia ropa y encontrá tu mejor versión en segundos.
+        </p>
+        <button type="button">Empezar ahora</button>
+    </div>
+    <div class="inicio-img">
+        <img src="foto.jpg" alt="Persona mostrando outfit">
+    </div>
+</section>
+<section class="test-estilo">
+    <h3>Test de Estilo</h3>
+    <div class="pregunta">
+        <p>1. ¿Qué paleta de colores preferís?</p>
+        <label><input type="radio" name="p1"> Neutros: blanco, negro, beige</label>
+        <label><input type="radio" name="p1"> Pasteles o Neón</label>
+        <label><input type="radio" name="p1"> Otro</label>  
+    </div>
+    <div class="pregunta">
+        <p>2. ¿Tu calzado ideal?</p>
+        <label><input type="radio" name="p2"> Borceguíes</label>
+        <label><input type="radio" name="p2"> Zapatillas</label>
+        <label><input type="radio" name="p2"> Tacones</label>
+    </div>
+    <div class="pregunta">
+        <p>3. ¿Qué calce preferís?</p>
+        <label><input type="radio" name="p3"> Oversize</label>
+        <label><input type="radio" name="p3"> Ajustado</label>
+    </div>
+    <div class="pregunta">
+        <p>4. ¿Tu accesorio clave?</p>
+        <label><input type="radio" name="p4"> Moños o Perlas</label>
+        <label><input type="radio" name="p4"> Cadenas</label>
+    </div>
+    <div class="pregunta">
+        <p>5. ¿Qué época te inspira?</p>
+        <label><input type="radio" name="p5"> Y2K</label>
+        <label><input type="radio" name="p5"> Vintage / 90s</label>
+        <label><input type="radio" name="p2"> Otro</label>
+    </div>
+    <button type="button" class="btn-resultado">Obtener mi estética</button>
+</section>
+
+<section id="armario">
+    <h2>Armario 📷</h2>
+    <h3>Parte de arriba</h3>
+    <div class="carrusel">
+        <div class="flecha">⬅</div>
+        <div class="fila" id="fila1">
+            <div class="item"><img src="top1.jpg" alt="Top"><p>Top</p></div>
+            <div class="item"><img src="top2.jpg" alt="Blusa"><p>Blusa</p></div>
+            <div class="item"><img src="top3.jpg" alt="Remera"><p>Remera</p></div>
+        </div>
+        <div class="flecha">➡</div>
+    </div>
+    <h3>Parte de abajo</h3>
+    <div class="carrusel">
+        <div class="flecha">⬅</div>
+        <div class="fila" id="fila2">
+            <div class="item"><img src="jean.jpg" alt="Jean"><p>Jean</p></div>
+            <div class="item"><img src="pollera.jpg" alt="Pollera"><p>Pollera</p></div>
+            <div class="item"><img src="jogging.jpg" alt="Jogging"><p>Jogging</p></div>
+        </div>
+        <div class="flecha">➡</div>
+    </div>
+    <h3>Calzado</h3>
+    <div class="carrusel">
+        <div class="flecha">⬅</div>
+        <div class="fila" id="fila3">
+            <div class="item"><img src="zapatillas.jpg" alt="Zapatillas"><p>Zapatillas</p></div>
+            <div class="item"><img src="sandalias.jpg" alt="Sandalias"><p>Sandalias</p></div>
+            <div class="item"><img src="tacos.jpg" alt="Tacos"><p>Tacos</p></div>
+        </div>
+        <div class="flecha">➡</div>
+    </div>
+    <h3>Accesorios</h3>
+    <div class="carrusel">
+        <div class="flecha">⬅</div>
+        <div class="fila" id="fila4">
+            <div class="item"><img src="collar.jpg" alt="Collar"><p>Collar</p></div>
+            <div class="item"><img src="bolso.jpg" alt="Bolso"><p>Bolso</p></div>
+            <div class="item"><img src="hebilla.jpg" alt="Hebilla"><p>Hebilla</p></div>
+        </div>
+        <div class="flecha">➡</div>
+    </div>
+    <div class="persona">
+        <img src="persona.jpg" alt="Maniquí con outfit armado">
+        <button type="button" class="btn-resultado">Guardar combinación</button>
+    </div>
+</section>
+
+<section class="blog" id="blog">
+    <h2>Blog StyleLab</h2>
+    <div class="spacehey-container">
+        <aside class="spacehey-izq">
+            <article class="spacehey-box">
+                <header class="spacehey-header">Sakinah♡</header>
+                <div class="spacehey-content">
+                    <div class="perfil-foto">
+                        <img src="perfil.jpg" alt="Foto de perfil de Sakinah">
+                        <div class="perfil-datos">
+                            <p>"aburridaaaa"</p>
+                            <p>16 ♀️ ella/ella</p>
+                            <p>Argentina</p>
+                            <span class="online">EN LÍNEA</span>
+                            <div class="perfil-mood">Estado: ♡♡♡</div>
+                        </div>
+                    </div>
+                    <div class="perfil-links">
+                        Ver mi: <a>Blog</a> | <a>Boletines</a> | <a>Temas del Foro</a>
+                    </div>
+                    <button class="btn-editar" type="button">Editar perfil</button>
+                </div>
+            </article>
+
+            <article class="spacehey-box">
+                <header class="spacehey-header">Contactar a Sakinah♡</header>
+                <div class="spacehey-content">
+                    <div class="perfil-links">
+                        ➕ Agregar a Amigos<br>
+                        💬 Enviar Mensaje<br>
+                        ✉️ Mensaje Instantáneo<br>
+                        👥 Agregar a Grupo<br>
+                        ⭐ Agregar a Favoritos<br>
+                        ➡️ Reenviar a Amigo<br>
+                        🚫 Bloquear Usuario<br>
+                        ⚠️ Reportar Usuario
+                    </div>
+                </div>
+            </article>
+
+            <article class="spacehey-box">
+                <header class="spacehey-header">URL de SpaceHey:</header>
+                <div class="spacehey-content">
+                    <span class="url-spacehey">https://spacehey.com/sakin4h</span>
+                </div>
+            </article>
+
+            <article class="spacehey-box">
+                <header class="spacehey-header">Intereses de Sakinah♡</header>
+                <div class="spacehey-content">
+                    <table class="spacehey-table">
+                        <tr><td class="label">General</td><td>me gusta coleccionar hobbies así que hago un poco de todo desde escribir hasta aprender idiomas, disfruto hacer de todo pero mis intereses principales son leer, dibujar y escuchar música y AMO LA FÓRMULA 1</td></tr>
+                        <tr><td class="label">Música</td><td>The Neighborhood, Radiohead, McCafferty, Dominic Fike, Conan Gray, Olivia Rodrigo, Panchiko, Kanye West, blackbear, The Smiths, TV girl, Billy Joel, Hamilton, Clairo, SEB, y hay 147 más jeje</td></tr>
+                        <tr><td class="label">Películas</td><td>Chicas Malas, 500 Días con Ella, The Reader, Llámame por tu Nombre, 10 Cosas que Odio de Ti, todas las películas de Marvel, Cars, Rápidos y Furiosos, y de nuevo muuuchas más favoritas!!</td></tr>
+                        <tr><td class="label">Televisión</td><td>Stranger Things, Yo Nunca, Gossip Girl, Modern Family, Una Serie de Eventos Desafortunados, Voltaire High y muuuuchas más!!</td></tr>
+                        <tr><td class="label">Libros</td><td>Los Juegos del Hambre, Love and Other Words y Noches Blancas son los tres principales, actualmente leo Crimen y Castigo de Fyodor Dostoevsky, también soy fan de Harry Potter.</td></tr>
+                        <tr><td class="label">Héroes</td><td>IRON MANNNNNN lo ♡ 3000.</td></tr>
+                    </table>
+                </div>
+            </article>
+
+            <article class="spacehey-box">
+                <header class="spacehey-header">Enlaces de Sakinah♡</header>
+                <div class="spacehey-content">
+                    📷 Instagram @sakinvh_<br>
+                    ▶️ YouTube youtube.com/@sakinah707<br>
+                    🎵 TikTok @sakinvhsoahh_<br>
+                    🎧 Spotify
+                </div>
+            </article>
+        </aside>
+
+        <div class="spacehey-der">
+            <article class="spacehey-box">
+                <header class="spacehey-header">Últimas Entradas del Blog de Sakinah♡ [Ver Blog]</header>
+                <div class="spacehey-content">
+                    No hay Entradas de Blog todavía.
+                </div>
+            </article>
+
+            <article class="spacehey-box">
+                <header class="spacehey-header">Información de Sakinah♡</header>
+                <div class="spacehey-content">
+                    <b>Sobre mí:</b><br>
+                    Holaaa, soy de Argentina, 16, pronombres ella/ella y me uní a esta plataforma para hacer amigos de verano!!<br><br>
+                    <b>Quién me gustaría conocer:</b><br>
+                    ¡¡gente copada para ser amigos!!
+                </div>
+            </article>
+
+            <article class="spacehey-box">
+                <header class="spacehey-header">Espacio de Amigos de Sakinah♡ [ver todos]</header>
+                <div class="spacehey-content">
+                    <b>Sakinah♡ tiene 35 amigos.</b>
+                    <div class="friends-grid">
+                        <div><img src="friend1.jpg" alt="Amigo misa"><p>misa</p></div>
+                        <div><img src="friend2.jpg" alt="Amiga eemaa"><p>emaa</p></div>
+                        <div><img src="friend3.jpg" alt="Amigo juani"><p>juani</p></div>
+                        <div><img src="friend4.jpg" alt="Amiga mimi"><p>mimi</p></div>
+                        <div><img src="friend5.jpg" alt="Amigo nacho"><p>nacho</p></div>
+                        <div><img src="friend6.jpg" alt="Amiga pato"><p>pato</p></div>
+                        <div><img src="friend7.jpg" alt="Amigo feli"><p>feli</p></div>
+                        <div><img src="friend8.jpg" alt="Amigo eva3"><p>eva3</p></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="spacehey-box">
+                <header class="spacehey-header">Comentarios de Amigos de Sakinah♡</header>
+                <div class="spacehey-content">
+                    <div class="escribir-post">
+                        <textarea placeholder="Escribí algo..." aria-label="Escribir comentario"></textarea>
+                        <div class="escribir-post-bottom">
+                            <span>0 / 500</span>
+                            <button class="btn-publicar" type="button">Publicar</button>
+                        </div>
+                    </div>
+                    <div class="comments-box">
+                        Mostrando 0 de 0 comentarios ( Ver todos | Agregar Comentario )
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="publicaciones" id="publicaciones">
+    <h2>Publicaciones</h2>
+    
+    <article class="post-stylelab">
+        <header class="post-header-stylelab">Publicación de stylelab_oficial</header>
+        <div class="post-content-stylelab">
+            <div class="post-user-info">
+                <img src="avatar.jpg" alt="Avatar de stylelab_oficial">
+                <div class="post-datos">
+                    <b>stylelab_oficial</b><br>
+                    Buenos Aires, Argentina
+                </div>
+            </div>
+            <img src="outfit1.jpg" class="post-imagen" alt="Look del día: jean con blusa blanca">
+            
+            <div class="post-texto">
+                 Look del día: jean + blusa blanca = clásico que nunca falla. ¿Vos cómo lo combinarías?
+            </div>
+            <div class="post-interacciones">
+                <span><b>1,234 Me gusta</b></span> | <span>Ver los 42 comentarios</span>
+            </div>
+            
+            <div class="post-iconos">
+                <button class="icono-like" aria-label="Me gusta">♡</button>
+                <button class="icono-comentar" aria-label="Comentar">💬</button>
+                <button class="icono-compartir" aria-label="Compartir">↗</button>
+            </div>
+            <div class="post-hora">HACE 2 HORAS</div>
+        </div>
+    </article>
+
+    <article class="post-stylelab">
+        <header class="post-header-stylelab">Publicación de stylelab_oficial</header>
+        <div class="post-content-stylelab">
+            <div class="post-user-info">
+                <img src="avatar.jpg" alt="Avatar de stylelab_oficial">
+                <div class="post-datos">
+                    <b>stylelab_oficial</b><br>
+                    Tips de moda
+                </div>
+            </div>
+            <img src="tips1.jpg" class="post-imagen" alt="Tips para combinar prendas">
+            
+            <div class="post-texto">
+                ✨ Tips: Combiná prendas fácilmente usando la regla del 3. Un color base + un neutro + un acento. ¡Probalo!
+            </div>
+            <div class="post-interacciones">
+                <span><b>892 Me gusta</b></span> | <span>Ver los 28 comentarios</span>
+            </div>
+            
+            <div class="post-iconos">
+                <button class="icono-like" aria-label="Me gusta">♡</button>
+                <button class="icono-comentar" aria-label="Comentar">💬</button>
+                <button class="icono-compartir" aria-label="Compartir">↗</button>
+            </div>
+            <div class="post-hora">HACE 5 HORAS</div>
+        </div>
+    </article>
+</section>
+</section>
+<section class="musica" id="musica">
+    <div class="musica-header">
+        <h2>Reproductor StyleLab MP3</h2>
+    </div>
+    <div class="mp3-container">
+        <div class="mp3-pantalla">
+            <div class="mp3-display">
+                <div class="song-info">01 - The Neighborhood - Sweater Weather</div>
+                <div class="mp3-progress">
+                    <div class="mp3-progress-bar"></div>
+                </div>
+                <div class="time-info">
+                    <span>01:23</span>
+                    <span>03:47</span>
+                </div>
+            </div>
+        <div class="mp3-controls">
+            <button class="mp3-btn" type="button">◀</button>
+            <button class="mp3-btn" type="button">⏸</button>
+            <button class="mp3-btn play" type="button">▶</button>
+            <button class="mp3-btn" type="button">⏹</button>
+            <button class="mp3-btn" type="button">▶▶</button>
+        </div>
+        <div class="mp3-playlist">
+            <div class="mp3-track active">
+                <span>01. Sweater Weather - The Neighborhood</span>
+                <span>03:47</span>
+            </div>
+            <div class="mp3-track">
+                <span>02. Creep - Radiohead</span>
+                <span>03:58</span>
+            </div>
+            <div class="mp3-track">
+                <span>03. Heather - Conan Gray</span>
+                <span>03:18</span>
+            </div>
+            <div class="mp3-track">
+                <span>04. drivers license - Olivia Rodrigo</span>
+                <span>04:02</span>
+            </div>
+            <div class="mp3-track">
+                <span>05. Pretty Girl - Clairo</span>
+                <span>03:05</span>
+            </div>
+        </div>
+        <div class="mp3-busqueda">
+            <input type="text" placeholder="Buscar canción...">
+            <button type="button">Buscar</button>
+        </div>
+    </div>
+</section>
+<section class="ayuda" id="ayuda">
+    <h2>Ayuda StyleLab</h2>    
+    <div class="ayuda-container">
+        <article class="ayuda-box">
+            <header class="ayuda-header">Preguntas Frecuentes</header>
+            <div class="ayuda-content">
+                <div class="faq-item">
+                    <p class="faq-pregunta">¿Cómo funciona el Test de Estilo?</p>
+                    <p class="faq-respuesta">Respondé las 5 preguntas marcando una opción en cada una. Al tocar "Obtener mi estética" te mostramos tu resultado según tus gustos.</p>
+                </div>            
+                <div class="faq-item">
+                    <p class="faq-pregunta">¿Cómo guardo un outfit en Armario?</p>
+                    <p class="faq-respuesta">Seleccioná una prenda de cada categoría en los carruseles. Cuando el maniquí muestre tu combinación, tocá "Guardar combinación".</p>
+                </div>
+                <div class="faq-item">
+                    <p class="faq-pregunta">¿Puedo subir mis propias fotos de ropa?</p>
+                    <p class="faq-respuesta">Por ahora solo usamos las imágenes de ejemplo. Próximamente vas a poder subir tu armario real.</p>
+                </div>
+                <div class="faq-item">
+                    <p class="faq-pregunta">¿Cómo agrego amigos en el Blog?</p>
+                    <p class="faq-respuesta">En tu perfil del Blog tocá "Agregar a Amigos" o "Enviar Mensaje" en el perfil de otro usuario.</p>
+                </div>
+            </div>
+        </article>
+        <article class="ayuda-box">
+            <header class="ayuda-header">Contacto y Soporte</header>
+            <div class="ayuda-content">
+                <p class="ayuda-texto">¿Tenés dudas o encontraste un error? Escribinos:</p>       
+                <div class="form-ayuda">
+                    <label>Tu nombre:</label>
+                    <input type="text" placeholder="Sakinah♡">                
+                    <label>Tu email:</label>
+                    <input type="text" placeholder="tu@email.com">     
+                    <label>Mensaje:</label>
+                    <textarea placeholder="Contanos en qué te ayudamos..."></textarea>                 
+                    <button type="button" class="btn-enviar-ayuda">Enviar mensaje</button>
+                </div>
+              <div class="ayuda-links">
+                    <p><b>Otros canales:</b></p>
+                    <a>📧 soporte@stylelab.com.ar</a><br>
+                    <a>📷 Instagram @stylelab_oficial</a><br>
+                    <a>💬 Chat en vivo 10 a 18 hs</a>
+                </div>
+            </div>
+        </article>
+    </div>
+</section>
